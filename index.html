@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unknown Power Stream</title>
+    <link rel="stylesheet" href="style.css" />
+        <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <meta name="theme-color" content="#00c6ff" />
+    </head>
+    <body>
+      <header>
+        <h1>Unknown Power Stream</h1>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search categories..."
+        />
+        <label for="themeColor">Glass Color:</label>
+        <input type="color" id="themeColor" value="#00c6ff" />
+        <div class="theme-presets">
+          <button type="button" data-theme="dark">Dark</button>
+          <button type="button" data-theme="light">Light</button>
+          <button type="button" data-theme="aurora">Aurora</button>
+          <button type="button" data-theme="neon">Neon</button>
+        </div>
+      </header>
+      <nav>
+        <button type="button" class="active">Home</button>
+        <button type="button">Movies</button>
+        <button type="button">Series</button>
+        <button type="button">Drama</button>
+        <button type="button">IPTV</button>
+        <button type="button">Music</button>
+        <button type="button">Cartoon</button>
+        <button type="button">Anime</button>
+        <button type="button">Reality Shows</button>
+      </nav>
+      <main>
+        <h2>Home</h2>
+        <p>
+          Stream Movies, Series, Drama, IPTV, Music, Cartoons, Anime, and
+          Reality Shows in one place.
+        </p>
+        <section>
+          <article>
+            <h3>Movies</h3>
+            <p>Latest HD films in all languages with subtitles.</p>
+          </article>
+          <article>
+            <h3>Series</h3>
+            <p>Binge-worthy seasons and episodes.</p>
+          </article>
+          <article>
+            <h3>Drama</h3>
+            <p>Top regional and international dramas.</p>
+          </article>
+          <article>
+            <h3>IPTV</h3>
+            <p>Live TV channels from around the world.</p>
+          </article>
+          <article>
+            <h3>Music</h3>
+            <p>Stream songs and playlists anytime.</p>
+          </article>
+          <article>
+            <h3>Cartoon</h3>
+            <p>Fun animated shows for all ages.</p>
+          </article>
+          <article>
+            <h3>Anime</h3>
+            <p>Subbed and dubbed anime series.</p>
+          </article>
+          <article>
+            <h3>Reality Shows</h3>
+            <p>Popular live and on-demand shows.</p>
+          </article>
+        </section>
+        <div class="iptv-player">
+          <h3>Live IPTV Player</h3>
+                  <div class="iptv-controls">
+          <input type="url" id="streamUrl" placeholder="Paste legal .m3u8 stream link...">
+          <button type="button" id="playStreamBtn">Play Channel</button>
+          <button type="button" id="demoStreamBtn">Try Free Demo</button>
+                    <button type="button" id="saveStreamBtn">Save Favorite</button>
+        </div>
+          <video id="tvPlayer" controls></video>
+                  <p id="streamStatus">Ready — paste a legal .m3u8 link or click Try Free Demo.</p>
+                          <h4>Saved Favorites</h4>
+        <div id="channelList" class="chip-list"></div>
+        <h4>Recently Played</h4>
+        <div id="historyList" class="chip-list"></div>
+        </div>
+                <div class="music-player">
+          <h3>Music Player</h3>
+          <p id="trackTitle">No song selected — add your MP3 files below!</p>
+          <audio id="audioPlayer"></audio>
+          <div class="music-controls">
+            <button type="button" id="prevBtn">Prev</button>
+            <button type="button" id="playPauseBtn">Play</button>
+            <button type="button" id="nextBtn">Next</button>
+            <input type="range" id="seekBar" min="0" max="100" value="0" />
+            <span id="timeText">0:00 / 0:00</span>
+          </div>
+          <div class="music-options">
+            <label for="volumeBar">Volume:</label>
+            <input type="range" id="volumeBar" min="0" max="1" step="0.05" value="0.8" />
+            <label for="audioFiles" class="file-btn">+ Add Songs</label>
+            <input type="file" id="audioFiles" accept="audio/*" multiple hidden />
+          </div>
+          <div id="playlist" class="chip-list"></div>
+        </div>
+      </main>
+          <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+      <script src="script.js"></script>
+    </body>
+</html>

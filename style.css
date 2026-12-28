@@ -1,0 +1,292 @@
+:root {
+  --accent: #00c6ff;
+  --bg-dark: #070b14;
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --text-main: #ffffff;
+}
+
+[data-theme="light"] {
+  --bg-dark: #eaf2ff;
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --text-main: #0f172a;
+}
+
+[data-theme="aurora"] {
+  --bg-dark: #0f1029;
+  --glass-bg: rgba(168, 85, 247, 0.14);
+  --glass-border: rgba(196, 181, 253, 0.35);
+  --text-main: #f5f3ff;
+}
+
+[data-theme="neon"] {
+  --bg-dark: #050508;
+  --glass-bg: rgba(0, 255, 170, 0.08);
+  --glass-border: rgba(0, 255, 170, 0.35);
+  --text-main: #eafff7;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-dark);
+  min-height: 100vh;
+  padding: 20px;
+  background-image: radial-gradient(
+    circle at top left,
+    color-mix(in srgb, var(--accent) 35%, transparent),
+    transparent 50%
+  );
+}
+
+header {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+    flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    
+}
+
+header h1 {
+  margin: 0;
+  margin-right: auto;
+  font-size: 24px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+nav button {
+  background: var(--glass-bg);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: 10px 18px;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+nav button:hover,
+nav button.active {
+  background: var(--accent);
+  color: #070b14;
+  border-color: var(--accent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+article {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 20px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+article:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+#searchInput {
+  background: var(--glass-bg);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: 10px 16px;
+  outline: none;
+  transition: 0.25s;
+}
+
+#searchInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.theme-presets {
+  display: flex;
+  gap: 6px;
+}
+
+.theme-presets button {
+  background: var(--glass-bg);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.theme-presets button:hover,
+.theme-presets button.active {
+  background: var(--accent);
+  color: #070b14;
+  border-color: var(--accent);
+}
+
+.iptv-player {
+  margin-top: 24px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.iptv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+#streamUrl {
+  flex: 1;
+  min-width: 220px;
+  background: var(--glass-bg);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: 10px 16px;
+  outline: none;
+}
+
+.iptv-controls button {
+  background: var(--accent);
+  color: #070b14;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#tvPlayer {
+  width: 100%;
+  max-height: 460px;
+  border-radius: 14px;
+  background: #000000;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+article,
+.iptv-player {
+  animation: fadeUp 0.5s ease both;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+  header h1 {
+    font-size: 20px;
+    width: 100%;
+  }
+  #searchInput {
+    width: 100%;
+  }
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.chip-list button {
+  background: var(--glass-bg);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.chip-list button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.music-player {
+  margin-top: 24px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 20px;
+  animation: fadeUp 0.5s ease both;
+}
+
+.music-controls,
+.music-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.music-controls button,
+.file-btn {
+  background: var(--accent);
+  color: #070b14;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#seekBar {
+  flex: 1;
+  min-width: 160px;
+}
+
+#seekBar,
+#volumeBar {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+#timeText {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}

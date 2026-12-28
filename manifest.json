@@ -1,0 +1,15 @@
+{
+  "name": "Unknown Power Stream",
+  "short_name": "UPS Stream",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#00c6ff",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
